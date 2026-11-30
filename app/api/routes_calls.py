@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException, Query
 
 from app.api.schemas import CallPlaceRequest
+from app.core.phone import PhoneError, normalize_phone
 from app.core.timeutil import to_local
 from app.db.database import db_session
 from app.integrations.bolna import BolnaClient, BolnaError
@@ -33,9 +34,14 @@ def list_calls(limit: int = Query(default=20, ge=1, le=200)) -> list[dict]:
 @router.post("", status_code=202)
 def place_call(payload: CallPlaceRequest) -> dict:
     try:
+        recipient = normalize_phone(payload.recipient_phone_number)
+    except PhoneError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    try:
         client = BolnaClient()
         result = client.place_call(
-            recipient_phone_number=payload.recipient_phone_number,
+            recipient_phone_number=recipient,
             user_data=payload.user_data,
             retry_config=payload.retry_config,
             language=payload.language,
@@ -50,7 +56,7 @@ def place_call(payload: CallPlaceRequest) -> dict:
                 conn,
                 execution_id=execution_id,
                 status=result.get("status", "queued"),
-                recipient_phone=payload.recipient_phone_number,
+                recipient_phone=recipient,
             )
     return result
 
