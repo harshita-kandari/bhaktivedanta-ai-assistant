@@ -4,6 +4,21 @@ FastAPI backend for the Bhaktivedanta Hospital & Research Institute patient care
 assistant ("Bhakti"). Layered architecture: **routes → services → repositories → SQLite**,
 with DeepSeek for conversational intelligence and Bolna for voice calls.
 
+## Live demo
+
+The full app — booking form, chat, browser voice, live dashboard and live sheet —
+is running at:
+
+| Page | Link |
+|---|---|
+| Booking, chat and browser voice | https://wonder-then-through-farmer.trycloudflare.com/ |
+| Live dashboard (calls + appointments, 2s refresh) | https://wonder-then-through-farmer.trycloudflare.com/dashboard |
+| Live sheet (all four datasets, spreadsheet view) | https://wonder-then-through-farmer.trycloudflare.com/sheet |
+| API docs | https://wonder-then-through-farmer.trycloudflare.com/docs |
+
+> The public demo runs on the project laptop behind a Cloudflare tunnel. If the
+> link is offline, start the app locally with [Quick start](#quick-start).
+
 ## Features
 
 - Doctor directory (ENT / Orthopedics / Cardiology) with OPD timings, days and fees
